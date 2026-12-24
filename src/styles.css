@@ -5425,6 +5425,33 @@ html.mu-open body { overflow: hidden; }
   margin-bottom: 16px;
 }
 
+.premium-cta-price {
+  font-size: 15px;
+  color: var(--gold-bright, #e8d49a);
+  margin-bottom: 12px;
+}
+
+.premium-cta-points {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--cream, #ede4d4);
+  opacity: 0.85;
+  margin: 0 auto 6px;
+  padding-left: 1.2em;
+  max-width: 420px;
+}
+
+.premium-cta-note a {
+  color: var(--gold, #c9a227);
+}
+
+.premium-paypal-buttons {
+  width: 100%;
+  max-width: 320px;
+  margin: 12px auto 16px;
+}
+
 .premium-unlock-details {
   text-align: left;
   font-size: 13px;

@@ -67,6 +67,15 @@ export function getDeeper() {
   return getBundle().deeper;
 }
 
+/**
+ * サーバー(workers/premium/)用: DOM・localStorage に触れずにロケールだけ切り替える。
+ * Workers では計算が同期で終わるので、リクエストごとに呼んでから buildContext する。
+ * @param {LocaleCode} code
+ */
+export function setLocaleSilently(code) {
+  if (code === 'ja' || code === 'en') current = code;
+}
+
 /** @param {LocaleCode} code */
 export function setLocale(code) {
   if (code !== 'ja' && code !== 'en') return;
