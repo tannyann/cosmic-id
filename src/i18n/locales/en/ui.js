@@ -814,18 +814,30 @@ export const ui = {
   },
   premiumGate: {
     eyebrow: 'Premium',
-    title: 'Continue the deep reading',
-    lead: 'Chapters 2 and beyond unlock with Premium — a one-time purchase on this device.',
-    buyCta: 'Get Premium',
+    title: 'Read the rest of your cosmic manual',
+    lead: 'Chapters 2 and beyond on all 21 cards ({n} chapters in total), for this name and birth date, as a one-time purchase.',
+    priceLine: '¥{price} (tax included), one-time purchase',
+    points: [
+      'Pay with PayPal. The chapters appear on this screen right after payment',
+      'Because this is digital content, purchases cannot be returned or refunded',
+      'Readings are for entertainment and self-reflection'
+    ],
+    legalLink: 'Legal notice (Specified Commercial Transactions Act)',
+    payHint: 'Pay with the PayPal button',
+    loadingPayPal: 'Loading PayPal…',
     alreadyPurchased: 'Already purchased?',
-    codeLabel: 'Unlock code',
-    codePlaceholder: 'COSMIC-XXXX-XXXX',
-    unlockCta: 'Unlock with code',
-    unlockNote: 'Enter the code from your purchase confirmation email.',
+    restoreLabel: 'PayPal transaction ID',
+    restorePlaceholder: 'e.g. 1AB23456CD789012E',
+    restoreCta: 'Open my purchase',
+    restoreNote: 'Use the same name and birth date as when you bought. The transaction ID is in your PayPal receipt email.',
     chapterLocked: 'Premium',
-    tapToUnlock: 'Tap to see how to unlock',
-    checkoutPreparing: 'Checkout is being set up. Please check back soon.',
-    unlocked: 'Premium unlocked',
-    invalidCode: 'That code didn\'t work'
+    lockedTitle: 'Chapter {n}',
+    tapToUnlock: 'Tap to see how to read it',
+    unavailable: 'This chapter is being prepared.',
+    paid: 'Thank you for your purchase. Transaction ID: {id} (use it to open on another device)',
+    restored: 'Your purchased chapters are open',
+    failed: 'We could not confirm the payment. Please try again later.',
+    restoreFailed: 'No purchase was found for this name and birth date',
+    loadFailed: 'The paid chapters could not be loaded. Check your connection and open the card again.'
   }
 };

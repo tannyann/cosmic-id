@@ -1,0 +1,11 @@
+# COSMIC ID 買い切りの支払い確認サーバー(Cloudflare Workers)
+# 秘密の値(PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET / TOKEN_SECRET)はここに書かない。
+# `npx wrangler secret put <名前>` で入れる。手順は docs/PAYMENTS.md。
+name = "cosmic-id-premium"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+PAYPAL_ENV = "sandbox"   # 本番で売り始めるときに "live" にする
+PRICE_JPY = "1480"       # 税込の価格(円)。サイトの VITE_PREMIUM_PRICE_JPY と揃える
+ALLOWED_ORIGIN = "https://tannyann.github.io"

@@ -42,6 +42,7 @@ import {
   ANIMAL_EMOJI, ELEMENT_GLYPHS, ROMAN_NUMERALS
 } from './util.js';
 import { normalizeElementKey } from './calculations.js';
+import { buildContext } from './buildContext.js';
 
 let currentContext = null;
 let modalTrigger = null;
@@ -250,37 +251,12 @@ export function render(name, nameRoman, y, m, d) {
   } = c;
 
   const today = new Date();
-  const currentYear = today.getFullYear();
-  const tarotKeys = Object.keys(TAROT_MEANINGS);
-
-  const lp  = lifePath(y, m, d);
-  const py  = personalYear(m, d, currentYear);
-  const expr = expressionProfile(name, roman);
-  const en = expr.native;
-  const sun = sunSign(m, d);
   const sunCusp = isSunSignCusp(m, d);
-  const mt  = moonTrait(y, m, d);
-  const ms  = moonSign(y, m, d);
-  const cz  = chineseZodiac(y, m, d);
-  const sj  = sixtyJikkan(y, m, d);
-  const ks  = kyuseiHonmei(y, m, d);
-  const gy  = gogyou(y, m, d);
-  const an  = animalUranai(y, m, d);
-  const my  = mayaKin(y, m, d);
-  const tb  = tarotBirthCard(y, m, d);
-  const ct  = celticTree(m, d);
-  const dtKey = dailyTarot(name, tarotKeys);
-  const dt  = { name: dtKey, desc: TAROT_MEANINGS[dtKey] };
-  const bs  = birthstone(m);
-  const bf  = birthflower(m);
-  const bio = biorhythm(y, m, d);
-  const mp  = moonPhaseToday();
-  const ls  = lifeStage(y, m, d);
 
-  currentContext = {
-    name, nameRoman: roman.trim(), y, m, d, currentYear,
-    lp, py, en, expr, sun, mt, ms, cz, sj, ks, gy, an, my, tb, ct, dt, bs, bf, bio, mp, ls
-  };
+  currentContext = buildContext(name, roman, y, m, d);
+  const {
+    currentYear, lp, py, en, expr, sun, mt, ms, cz, sj, ks, gy, an, my, tb, ct, dt, bs, bf, bio, mp, ls
+  } = currentContext;
 
   const summaryHtml = generateSummary(name, currentContext);
 

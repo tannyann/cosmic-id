@@ -821,18 +821,30 @@ export const ui = {
   },
   premiumGate: {
     eyebrow: 'Premium',
-    title: '深層リーディングの続きを読む',
-    lead: '拡張チャプターの2章目以降は Premium で解放できます。買い切りで、この端末からお読みいただけます。',
-    buyCta: 'Premium を購入する',
+    title: '宇宙の取扱説明書の続きを読む',
+    lead: '全21カードの2章目以降(合計{n}章)を、この名前と生年月日の分だけ買い切りで読めます。',
+    priceLine: '価格 {price}円(税込)・買い切り',
+    points: [
+      '支払いはPayPal。購入後すぐにこの画面に表示されます',
+      'デジタルの内容のため、購入後の返品・返金はできません',
+      '占いの解釈は娯楽と自己理解のための参考情報です'
+    ],
+    legalLink: '特定商取引法に基づく表記',
+    payHint: 'PayPalのボタンから支払います',
+    loadingPayPal: 'PayPalを読み込んでいます…',
     alreadyPurchased: '購入済みの方はこちら',
-    codeLabel: 'アンロックコード',
-    codePlaceholder: 'COSMIC-XXXX-XXXX',
-    unlockCta: 'コードで解放',
-    unlockNote: '決済完了メールに記載のコードを入力してください。',
+    restoreLabel: 'PayPalの取引ID',
+    restorePlaceholder: '例: 1AB23456CD789012E',
+    restoreCta: '購入済みを開く',
+    restoreNote: '購入時と同じ名前・生年月日で開いてください。取引IDはPayPalの領収メールに載っています。',
     chapterLocked: 'Premium',
-    tapToUnlock: 'タップして解放方法を見る',
-    checkoutPreparing: '決済の準備中です。しばらくお待ちください。',
-    unlocked: 'Premium を解放しました',
-    invalidCode: 'コードが正しくありません'
+    lockedTitle: '第{n}章',
+    tapToUnlock: 'タップして読み方を見る',
+    unavailable: 'この章はただいま準備中です。',
+    paid: '購入ありがとうございます。取引ID: {id}(別の端末で開くときに使います)',
+    restored: '購入済みの章を開きました',
+    failed: '支払いを確認できませんでした。時間をおいてもう一度お試しください。',
+    restoreFailed: 'この名前・生年月日の購入が見つかりませんでした',
+    loadFailed: '有料の章を読み込めませんでした。通信を確かめてもう一度開いてください。'
   }
 };
